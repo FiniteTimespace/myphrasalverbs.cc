@@ -1,4 +1,4 @@
-import type { D1Database, PagesFunction } from "@cloudflare/workers-types";
+import type { D1Database, EventContext } from "@cloudflare/workers-types";
 
 interface Env {
   DB?: D1Database;
@@ -6,10 +6,10 @@ interface Env {
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+export const onRequestPost = async ({ request, env }: EventContext<Env, string, unknown>) => {
   // The page's script asks for JSON. Without JavaScript the browser posts the form itself.
   const wantsJson = request.headers.get("Accept")?.includes("application/json");
-  const reply = (status: number, message: string): any => {
+  const reply = (status: number, message: string) => {
     if (wantsJson) return Response.json({ message }, { status });
     if (status === 200) return Response.redirect(new URL("/subscribed/", request.url).href, 303);
     return new Response(message, { status });

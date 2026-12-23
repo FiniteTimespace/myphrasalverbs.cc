@@ -12,7 +12,11 @@
     "preview": "astro preview",
     "astro": "astro",
     "test": "npm run build && node --test test/*.test.mjs",
-    "deploy": "npm test && npm run build"
+    "deploy": "npm test && npm run build",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
@@ -24,6 +28,14 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261217.1",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "typescript-eslint": "^8.77.0",
     "wrangler": "^4.177.0"
   }
 }
