@@ -11,6 +11,11 @@ const databaseId = (table) =>
     ?.split("\n[")[0]
     .match(/^database_id = "(.+)"$/m)?.[1];
 
+test("the live site uses the production subscriber list", () => {
+  // Pinned on purpose: another id would send real sign-ups to the wrong database.
+  assert.equal(databaseId("d1_databases"), "08ee605f-9539-489a-983a-f4a8092a5e83");
+});
+
 test("previews do not write to the production subscriber list", () => {
   const production = databaseId("d1_databases");
   const preview = databaseId("env.preview.d1_databases");
