@@ -9,18 +9,23 @@ Astro and Tailwind CSS, hosted on Cloudflare Pages.
 
 ## Sign-up form
 
-The form posts to `functions/api/subscribe.ts`, which saves addresses in a
-Cloudflare D1 database. The Pages project needs a D1 binding named `DB`.
+The form posts to `functions/api/subscribe.ts`, which saves addresses in the
+Cloudflare D1 database `myphrasalverbs` (EU jurisdiction, Finite Timespace account).
+`wrangler.toml` binds it to the Pages project as `DB`.
 
-    npx wrangler d1 create myphrasalverbs
-    npx wrangler d1 execute myphrasalverbs --remote --file=schema.sql
+The commands below use the [Cloudflare CLI](https://developers.cloudflare.com/cf/).
+Sign in once with `cf auth login` and pick the Finite Timespace account.
 
 Read the list:
 
-    npx wrangler d1 execute myphrasalverbs --remote --command "SELECT * FROM subscribers ORDER BY created_at"
+    cf d1 query 08ee605f-9539-489a-983a-f4a8092a5e83 --sql "SELECT * FROM subscribers ORDER BY created_at"
 
 Remove someone:
 
-    npx wrangler d1 execute myphrasalverbs --remote --command "DELETE FROM subscribers WHERE email = 'name@example.com'"
+    cf d1 query 08ee605f-9539-489a-983a-f4a8092a5e83 --sql "DELETE FROM subscribers WHERE email = 'name@example.com'"
+
+Apply `schema.sql` (safe to repeat, it only creates a missing table):
+
+    cf d1 query 08ee605f-9539-489a-983a-f4a8092a5e83 --sql "$(cat schema.sql)"
 
 Cloudflare Pages deploys every push to `main` (build command `npm run build`, output `dist`).
