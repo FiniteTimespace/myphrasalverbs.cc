@@ -16,12 +16,14 @@ import Base from "../layouts/Base.astro";
 
     <div class="mt-10 max-w-xl sm:mt-14">
       <p class="text-xl leading-snug sm:text-2xl">
-        My Phrasal Verbs is still under construction. Leave your email and we’ll
-        tell you when there’s something to see.
+        My Phrasal Verbs is still under construction. Leave your email and we’ll tell you when
+        there’s something to see.
       </p>
 
       <form id="subscribe" class="mt-8" action="/api/subscribe" method="post">
-        <label for="email" class="text-lg font-semibold">Email address</label>
+        <label for="email" class="text-lg font-semibold">
+          Email address
+        </label>
         <div class="mt-2 flex flex-col gap-3 sm:flex-row">
           <input
             id="email"
@@ -33,18 +35,23 @@ import Base from "../layouts/Base.astro";
             aria-describedby="status privacy"
             class="min-w-0 flex-1 border-2 border-ink bg-paper px-4 py-3 text-lg"
           />
-          <button
-            class="cursor-pointer border-2 border-ink bg-ink px-6 py-3 text-lg font-semibold text-marker hover:bg-paper hover:text-ink disabled:cursor-wait disabled:opacity-70"
-          >
+          <button class="cursor-pointer border-2 border-ink bg-ink px-6 py-3 text-lg font-semibold text-marker hover:bg-paper hover:text-ink disabled:cursor-wait disabled:opacity-70">
             Subscribe to get updates
           </button>
         </div>
         <!-- Hidden from people. Bots fill it in, and the server ignores them. -->
         <div class="hidden" aria-hidden="true">
-          <label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label>
+          <label>
+            Leave this empty <input name="website" tabindex="-1" autocomplete="off" />
+          </label>
         </div>
       </form>
-      <p id="status" role="status" tabindex="-1" class="mt-4 text-xl font-semibold outline-none"></p>
+      <p
+        id="status"
+        role="status"
+        tabindex="-1"
+        class="mt-4 text-xl font-semibold outline-none"
+      ></p>
     </div>
   </main>
 </Base>
