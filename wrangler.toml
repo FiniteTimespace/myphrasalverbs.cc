@@ -1,0 +1,8 @@
+name = "myphrasalverbs-cc"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-17"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "myphrasalverbs"
+database_id = "08ee605f-9539-489a-983a-f4a8092a5e83"
