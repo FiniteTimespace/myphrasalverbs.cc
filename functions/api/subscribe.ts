@@ -25,7 +25,9 @@ export const onRequestPost = async ({ request, env }: EventContext<Env, string, 
 
   if (form.get("website")) return subscribed(); // Bot: pretend it worked, save nothing.
 
-  const email = String(form.get("email") ?? "").trim().toLowerCase();
+  const email = String(form.get("email") ?? "")
+    .trim()
+    .toLowerCase();
   if (email.length > 254 || !EMAIL.test(email)) {
     return reply(400, "Enter a full email address, like name@example.com.");
   }
@@ -35,7 +37,10 @@ export const onRequestPost = async ({ request, env }: EventContext<Env, string, 
     await env.DB.prepare("INSERT OR IGNORE INTO subscribers (email) VALUES (?)").bind(email).run();
   } catch (error) {
     console.error("subscribe failed", error);
-    return reply(500, "Your address wasn’t saved because of a problem on our side. Try again later.");
+    return reply(
+      500,
+      "Your address wasn’t saved because of a problem on our side. Try again later.",
+    );
   }
   return subscribed();
 };
