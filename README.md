@@ -6,6 +6,8 @@ Astro and Tailwind CSS, hosted on Cloudflare Pages.
     npm install
     npm run dev      # page only, http://localhost:4321
     npm run build    # type-check, then build to dist/
+    npm test         # build, then check the built pages
+    npm run deploy   # tests, then the production build; Cloudflare runs this
 
 ## Sign-up form
 
@@ -28,4 +30,5 @@ Apply `schema.sql` (safe to repeat, it only creates a missing table):
 
     cf d1 query 08ee605f-9539-489a-983a-f4a8092a5e83 --sql "$(cat schema.sql)"
 
-Cloudflare Pages deploys every push to `main` (build command `npm run build`, output `dist`).
+Cloudflare Pages deploys every push to `main` (build command `npm run deploy`, output `dist`).
+A failed test stops the deployment.
