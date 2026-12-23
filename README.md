@@ -16,6 +16,7 @@ Astro and Tailwind CSS, hosted on Cloudflare Pages.
 The form posts to `functions/api/subscribe.ts`, which saves addresses in the
 Cloudflare D1 database `myphrasalverbs` (EU jurisdiction, Finite Timespace account).
 `wrangler.toml` binds it to the Pages project as `DB`.
+Preview deployments use a separate database, `myphrasalverbs-preview`.
 
 The commands below use the [Cloudflare CLI](https://developers.cloudflare.com/cf/).
 Sign in once with `cf auth login` and pick the Finite Timespace account.

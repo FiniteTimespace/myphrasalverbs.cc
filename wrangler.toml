@@ -6,3 +6,9 @@ compatibility_date = "2026-12-17"
 binding = "DB"
 database_name = "myphrasalverbs"
 database_id = "08ee605f-9539-489a-983a-f4a8092a5e83"
+
+# Previews get their own database, so test sign-ups stay out of the real list.
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "myphrasalverbs-preview"
+database_id = "419e5b78-5564-4b75-bfac-76bef315a0f0"
