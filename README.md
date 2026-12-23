@@ -8,6 +8,8 @@ Astro and Tailwind CSS, hosted on Cloudflare Pages.
     npm run build    # type-check, then build to dist/
     npm test         # build, then check the built pages
     npm run deploy   # tests, then the production build; Cloudflare runs this
+    npm run lint     # ESLint; lint:fix also fixes what it can
+    npm run format   # Prettier; format:check only reports
 
 ## Sign-up form
 
@@ -32,3 +34,4 @@ Apply `schema.sql` (safe to repeat, it only creates a missing table):
 
 Cloudflare Pages deploys every push to `main` (build command `npm run deploy`, output `dist`).
 A failed test stops the deployment.
+GitHub Actions checks the format, lint, build and tests on pull requests.
