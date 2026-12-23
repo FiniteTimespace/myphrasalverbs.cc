@@ -6,7 +6,7 @@ Astro and Tailwind CSS, hosted on Cloudflare Pages.
     npm install
     npm run dev      # page only, http://localhost:4321
     npm run build    # type-check, then build to dist/
-    npm test         # build, then check the built pages
+    npm test         # build, then check the pages and the sign-up function (local database)
     npm run deploy   # tests, then the production build; Cloudflare runs this
     npm run lint     # ESLint; lint:fix also fixes what it can
     npm run format   # Prettier; format:check only reports
