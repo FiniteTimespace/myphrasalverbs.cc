@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@import "@fontsource-variable/familjen-grotesk";
+
+@theme {
+  --color-marker: #ffcb2e;
+  --color-ink: #1c1a5e;
+  --color-paper: #ffffff;
+  --font-sans: "Familjen Grotesk Variable", system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 4px;
+}

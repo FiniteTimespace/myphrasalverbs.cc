@@ -1,0 +1,86 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="My Phrasal Verbs | Under construction"
+  description="A site about English phrasal verbs, under construction. Subscribe to get updates."
+>
+  <header class="text-2xl font-semibold">My Phrasal Verbs</header>
+
+  <main class="my-auto py-12">
+    <h1 class="text-[clamp(3.25rem,13.5vw,13rem)] leading-[0.9] font-bold tracking-[-0.04em]">
+      <span class="block pl-[4vw] sm:pl-[16vw]">You’re ahead</span>
+      <span class="block">of us.</span>
+    </h1>
+
+    <div class="mt-10 max-w-xl sm:mt-14">
+      <p class="text-xl leading-snug sm:text-2xl">
+        My Phrasal Verbs is still under construction. Leave your email and we’ll
+        tell you when there’s something to see.
+      </p>
+
+      <form id="subscribe" class="mt-8" action="/api/subscribe" method="post">
+        <label for="email" class="text-lg font-semibold">Email address</label>
+        <div class="mt-2 flex flex-col gap-3 sm:flex-row">
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            maxlength="254"
+            required
+            aria-describedby="status privacy"
+            class="min-w-0 flex-1 border-2 border-ink bg-paper px-4 py-3 text-lg"
+          />
+          <button
+            class="cursor-pointer border-2 border-ink bg-ink px-6 py-3 text-lg font-semibold text-marker hover:bg-paper hover:text-ink disabled:cursor-wait disabled:opacity-70"
+          >
+            Subscribe to get updates
+          </button>
+        </div>
+        <!-- Hidden from people. Bots fill it in, and the server ignores them. -->
+        <div class="hidden" aria-hidden="true">
+          <label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        <p id="privacy" class="mt-3 text-base">
+          We only use your address to send updates about this site. To be removed,
+          write to <a class="underline underline-offset-4" href="mailto:hi@finitetimespace.com">hi@finitetimespace.com</a>.
+        </p>
+      </form>
+      <p id="status" role="status" tabindex="-1" class="mt-4 text-xl font-semibold outline-none"></p>
+    </div>
+  </main>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#subscribe")!;
+  const status = document.querySelector<HTMLElement>("#status")!;
+  const button = form.querySelector("button")!;
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    status.textContent = "";
+    button.disabled = true;
+    let message = "Your address wasn’t saved. Check your connection and try again.";
+    let ok = false;
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+      });
+      const result = (await response.json()) as { message: string };
+      message = result.message;
+      ok = response.ok;
+    } catch {
+      // Keep the default message.
+    }
+    button.disabled = false;
+    status.textContent = message;
+    if (ok) {
+      form.hidden = true;
+      status.focus();
+    }
+  });
+</script>
