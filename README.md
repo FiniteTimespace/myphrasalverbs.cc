@@ -29,6 +29,12 @@ Remove someone:
 
     cf d1 query 08ee605f-9539-489a-983a-f4a8092a5e83 --sql "DELETE FROM subscribers WHERE email = 'name@example.com'"
 
+Undo a mistake, such as a `DELETE` without `WHERE`. This puts the whole database back to
+that time (UTC), so sign-ups after it are lost; save the current list first. Cloudflare
+keeps the history for a limited number of days:
+
+    cf d1 time-travel restore 08ee605f-9539-489a-983a-f4a8092a5e83 --timestamp "2026-12-31T12:00:00Z"
+
 Apply `schema.sql` (safe to repeat, it only creates a missing table):
 
     cf d1 query 08ee605f-9539-489a-983a-f4a8092a5e83 --sql "$(cat schema.sql)"
